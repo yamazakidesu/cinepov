@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { aisleCount } from '../lib/geometry'
 
@@ -42,13 +43,24 @@ export default function SeatPlan({ hall, seats, selected, onTap }) {
 
   return (
     <div className="plan" role="group" aria-label={`Denah kursi ${hall.name}`}>
-      <div className="screen pchrome">
+      <motion.div
+        className="screen pchrome"
+        initial={{ clipPath: 'inset(0 50% 0 50%)' }}
+        animate={{ clipPath: 'inset(0 0% 0 0%)' }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      >
         <span>Layar</span>
-      </div>
+      </motion.div>
 
       <div className="seat-grid" ref={gridRef} style={{ '--n': tracks }}>
-        {rows.map(([row, list]) => (
-          <div className="seat-row" key={row}>
+        {rows.map(([row, list], i) => (
+          <motion.div
+            className="seat-row"
+            key={row}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 + i * 0.03 }}
+          >
             <span className="row-label" aria-hidden="true">{row}</span>
             {list.flatMap((s) => {
               const cells = [
@@ -67,7 +79,7 @@ export default function SeatPlan({ hall, seats, selected, onTap }) {
               }
               return cells
             })}
-          </div>
+          </motion.div>
         ))}
       </div>
 
