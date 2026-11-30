@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { rupiahBulat } from '../lib/format'
 import Num from './Num'
 
@@ -23,7 +24,19 @@ export default function PovLayer({ seat, movie, hallName, time, total, count, up
         </p>
       </div>
 
-      <section className="sheet" aria-label={`Detail kursi ${seat.label}`}>
+      <motion.section
+        className="sheet"
+        aria-label={`Detail kursi ${seat.label}`}
+        initial={{ y: '140%' }}
+        animate={{ y: up ? 0 : '140%' }}
+        transition={up ? { duration: 0.6, ease: [0.16, 1, 0.3, 1] } : { duration: 0.3, ease: [0.5, 0, 0.75, 0] }}
+        drag="y"
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0.05, bottom: 0.7 }}
+        onDragEnd={(_, info) => {
+          if (info.offset.y > 100 || info.velocity.y > 500) onBack()
+        }}
+      >
         <div className="shead">
           <div>
             <h2 className="sheet-title">Baris {seat.row}, Kursi {seat.col}</h2>
@@ -60,7 +73,7 @@ export default function PovLayer({ seat, movie, hallName, time, total, count, up
             {count > 1 ? `${count} kursi dipilih · pilih lagi` : 'Pilih kursi lain'}
           </button>
         </div>
-      </section>
+      </motion.section>
     </div>
   )
 }
