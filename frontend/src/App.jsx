@@ -8,6 +8,7 @@ import CheckoutDialog from './components/CheckoutDialog'
 import LookupDialog from './components/LookupDialog'
 import { HallScene } from './lib/hall3d'
 import { jam } from './lib/format'
+import { AnimatePresence } from 'motion/react'
 
 const isDesk = () => window.matchMedia('(min-width: 900px)').matches
 const ROWS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -347,16 +348,18 @@ export default function App() {
         onBack={goMap}
         onOrder={() => setCheckout(true)}
       />
-      {checkout && showtime && (
-        <CheckoutDialog
-          movie={detail?.movie}
-          hallName={hall?.name}
-          showtime={showtime}
-          picked={picked}
-          onClose={closeCheckout}
-        />
-      )}
-      {lookup && <LookupDialog onClose={() => setLookup(false)} />}
+      <AnimatePresence>
+        {checkout && showtime && (
+          <CheckoutDialog
+            movie={detail?.movie}
+            hallName={hall?.name}
+            showtime={showtime}
+            picked={picked}
+            onClose={closeCheckout}
+          />
+        )}
+        {lookup && <LookupDialog onClose={() => setLookup(false)} />}
+      </AnimatePresence>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import Ticket from './Ticket'
@@ -41,8 +42,24 @@ export default function LookupDialog({ onClose }) {
   }
 
   return (
-    <div className="dlg-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="dlg" role="dialog" aria-modal="true" aria-label="Cek tiket">
+    <motion.div
+      className="dlg-back"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <motion.div
+        className="dlg"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Cek tiket"
+        initial={{ y: 24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 16, opacity: 0 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      >
         {ticket ? (
           <Ticket ticket={ticket} title="Tiketmu" onDone={onClose} doneLabel="Tutup" />
         ) : (
@@ -79,7 +96,7 @@ export default function LookupDialog({ onClose }) {
             </button>
           </form>
         )}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }

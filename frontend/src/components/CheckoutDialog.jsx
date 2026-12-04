@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import { jam, rupiah, tanggalPanjang } from '../lib/format'
@@ -56,8 +57,24 @@ export default function CheckoutDialog({ movie, hallName, showtime, picked, onCl
   const close = () => onClose({ booked: !!ticket, conflict })
 
   return (
-    <div className="dlg-back" onMouseDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="dlg" role="dialog" aria-modal="true" aria-label={ticket ? 'Tiket' : 'Konfirmasi pesanan'}>
+    <motion.div
+      className="dlg-back"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      onMouseDown={(e) => e.target === e.currentTarget && close()}
+    >
+      <motion.div
+        className="dlg"
+        role="dialog"
+        aria-modal="true"
+        aria-label={ticket ? 'Tiket' : 'Konfirmasi pesanan'}
+        initial={{ y: 24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 16, opacity: 0 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      >
         {ticket ? (
           <Ticket ticket={ticket} onDone={close} />
         ) : (
@@ -133,7 +150,7 @@ export default function CheckoutDialog({ movie, hallName, showtime, picked, onCl
             <p className="demo-note">Mode demo: belum ada pembayaran sungguhan.</p>
           </form>
         )}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }

@@ -7,15 +7,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  animation: fade-in 0.25s ease;
 }
-@keyframes fade-in {
-  from { opacity: 0; }
-}
-@keyframes rise {
-  from { transform: translateY(24px); opacity: 0; }
-}
-
 .dlg {
   width: 100%;
   max-width: 480px;
@@ -24,7 +16,6 @@
   background: var(--s1);
   border-radius: 18px 18px 0 0;
   padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px));
-  animation: rise 0.4s var(--ease);
 }
 @media (min-width: 640px) {
   .dlg-back {
