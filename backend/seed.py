@@ -109,7 +109,7 @@ def seed(reset=True):
     today = datetime.now().replace(minute=0, second=0, microsecond=0)
     slots = [(17, 30), (19, 45), (22, 15)]
     rows = []
-    for day in range(3):
+    for day in range(4):
         for movie_id in range(1, len(MOVIES) + 1):
             for i, (h, m) in enumerate(slots):
                 hall_id = 1 if (movie_id + i + day) % 2 == 0 else 2

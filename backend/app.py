@@ -1,17 +1,42 @@
 #API CINEPOV
 import math
+import os
 import secrets
 import sqlite3
 import string
-from datetime import datetime
+import time
+from datetime import datetime, timedelta
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
-from seed import connect
+from seed import DB_PATH, connect, seed
 
 app = Flask(__name__)
 CORS(app) # Enable CORS for all routes
+def ensure_data():
+    """Pastikan database ada dan masih punya jadwal untuk >= 2 hari ke depan.
+    Kalau tidak, isi ulang (pesanan lama ikut terhapus)."""
+    if os.path.exists(DB_PATH):
+        conn = connect()
+        last = conn.execute("SELECT MAX(starts_at) FROM showtimes").fetchone()[0]
+        conn.close()
+        if last and last >= (datetime.now() + timedelta(days=2)).isoformat(timespec="minutes"):
+            return
+    seed()
+
+
+ensure_data()  # jalan sekali saat server (atau gunicorn) menyala
+_last_check = time.time()
+
+
+@app.before_request
+def keep_schedule_fresh():
+    # server yang menyala berhari-hari: cek ulang paling cepat tiap 10 menit
+    global _last_check
+    if time.time() - _last_check > 600:
+        _last_check = time.time()
+        ensure_data()
 
 ROW_LABELS = string.ascii_uppercase #A, B, C, ...
 MAX_SEATS = 6 # Maximum seats per row
